@@ -1,0 +1,99 @@
+# 職務経歴書
+
+{{ date }}　{{ name }}
+
+## 職務要約
+
+{% for text in summary %}
+{{ text }}
+
+{% endfor %}
+## 活かせる経験
+
+{% for text in strengths %}
+- {{ text }}
+{% endfor %}
+
+## 参画プロジェクト
+
+{% for company in companies %}
+### {{ company.name }}{% if company.period %}（{{ company.period | period }}）{% endif %}
+
+
+{% if company.business %}
+| 項目 | 内容 |
+| --- | --- |
+| 事業内容 | {{ company.business }} |
+| 資本金 | {{ company.capital }} |
+| 売上高 | {{ company.sales }} |
+| 従業員数 | {{ company.employees }} |
+| 上場 | {{ company.listing }} |
+
+{% endif %}
+{% if company.intro %}
+{{ company.intro }}
+
+{% endif %}
+{% for project in company.projects %}
+#### {{ project.title }}（{{ project.period | period }}）
+
+- 要員数: {{ project.team_size }}
+- 役割: {{ project.role }}
+
+**プロジェクト概要**
+
+{% for text in project.overview %}
+{{ text }}
+
+{% endfor %}
+**主な業務**
+
+{% for text in project.duties %}
+- {{ text }}
+{% endfor %}
+
+**実績・取り組み**
+
+{% for achievement in project.achievements %}
+{% if achievement.title %}
+- **{{ achievement.title }}**
+{% for text in achievement.body %}
+    - {{ text | replace("\n", " ") }}
+{% endfor %}
+{% else %}
+{% for text in achievement.body %}
+- {{ text | replace("\n", " ") }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+**開発環境**
+
+{% for env in project.environment %}
+- {{ env.category }}: {{ env.tech | join(", ") }}
+{% endfor %}
+
+{% endfor %}
+{% endfor %}
+## スキルシート
+
+{% for table in skill_tables %}
+| 分類 | 種類 | 経験 | {{ table.level_label }} |
+| --- | --- | --- | --- |
+{% for group in table.groups %}
+{% for item in group.skills %}
+| {{ group.category }} | {{ item.name }} | {{ item.years }} | {{ item.level }} |
+{% endfor %}
+{% endfor %}
+
+{% endfor %}
+## 自己PR
+
+{% for pr in self_pr %}
+### {{ pr.title }}
+
+{% for text in pr.body %}
+{{ text }}
+
+{% endfor %}
+{% endfor %}
