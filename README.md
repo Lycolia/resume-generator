@@ -1,6 +1,6 @@
 # resume-tool
 
-職務経歴書の内容を`resume.yaml`で管理し、Word、Markdown、plaintextに出力するためのツール。書式はテンプレートが持つので、内容を直すときに書式を触る必要がない。
+職務経歴書の内容を`resume.yaml`で管理し、Word、Markdown、plaintextに出力するためのツール。書式はテンプレートが持つ。
 
 ## 必要な環境
 
