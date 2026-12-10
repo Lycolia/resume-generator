@@ -1,4 +1,4 @@
-# resume-tool
+# resume-generator
 
 職務経歴書の内容を`resume.yaml`で管理し、Word、Markdown、plaintextに出力するためのツール。書式はテンプレートが持つので、レイアウト変更をする場合はテンプレートをいじれば直せる。
 
