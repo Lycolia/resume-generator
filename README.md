@@ -1,8 +1,8 @@
 # resume-tool
 
-職務経歴書の内容を`resume.yaml`で管理し、Word、Markdown、plaintextに出力するためのツール。書式はテンプレートが持つ。
+職務経歴書の内容を`resume.yaml`で管理し、Word、Markdown、plaintextに出力するためのツール。書式はテンプレートが持つので、レイアウト変更をする場合はテンプレートをいじれば直せる。
 
-## 必要な環境
+## 動作環境
 
 - Python 3.10以上
 - docxtpl、PyYAML
