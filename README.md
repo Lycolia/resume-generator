@@ -108,7 +108,7 @@ Wordのテンプレートで使っているタグは次のとおり。
 同じレイアウトのdocxから`resume.yaml`を作り直す場合、次のコマンドを実行する。レイアウトの前提に合わない箇所があると`warning:`で始まる行を表示する。
 
 ```sh
-python3 tools/import_docx.py 職務経歴書.docx resume.yaml
+python tools/import_docx.py 職務経歴書.docx resume.yaml
 ```
 
 ## テスト
@@ -117,5 +117,5 @@ Wordの出力を読み戻して`resume.yaml`と一致することなどを確か
 
 ```sh
 pip install -r requirements-dev.txt
-python3 -m pytest
+python -m pytest
 ```
